@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: ai-pulse-os-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_NAME
+        value: AI Pulse OS
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_PATH
+        value: data/ai_pulse_os.db
+      - key: ENABLE_OPENAI
+        value: true
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_TIMEOUT_SECONDS
+        value: 45
+      - key: FAST_DEMO_MODE
+        value: true
+      - key: MAX_RESEARCH_SIGNALS
+        value: 3
+      - key: MAX_GENERATED_ASSETS
+        value: 4
+      - key: CORS_ORIGINS
+        value: http://localhost:5173,http://127.0.0.1:5173

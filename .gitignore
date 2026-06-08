@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.env
+*.db
+backend/data/*.db
+backend/ai_pulse_os.db
+node_modules/
+dist/
+.DS_Store
+.vscode/
+.idea/
